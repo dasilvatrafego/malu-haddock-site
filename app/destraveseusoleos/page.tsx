@@ -1,35 +1,33 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import Reveal from "@/components/site/Reveal";
 import Contagem from "@/components/site/Contagem";
 import { CHECKOUT } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Destrave Seus Óleos | Black Friday | Malu Haddock Lobo",
+  title: "Destrave Seus Óleos | Reabertura relâmpago | Malu Haddock Lobo",
   description:
-    "Aromaterapia, Ayurveda e Cosmética Natural: 3 cursos da Malu Haddock Lobo de R$ 990 por R$ 297 na Black Friday.",
+    "Reabertura relâmpago de Natal: Aromaterapia, Ayurveda e Cosmética Natural em 3 cursos da Malu Haddock Lobo, de R$ 990 por R$ 297. Só até 21/12.",
 };
 
 /*
- * PENDÊNCIAS desta página (ver "Estratégia de Combo — Black Friday 2026", seção 6):
+ * PENDÊNCIAS desta página:
  * 1) Preço avulso de Aromaterapia na Prática e de Aromaterapia e Ayurveda
  *    (para confirmar que o "de R$ 990" é a soma dos três cursos).
  * 2) Rituais do Curso 2 além do Shiroabhyanga.
  */
 const CHECK = CHECKOUT.destraveSeusOleos;
 
-/** Selo "Black Friday · Destrave seus Óleos". Se o arquivo faltar, o hero mostra só o texto. */
-const SELO = "/img/destrave-selo-recortado.png";
+/** Logo "Destrave seus Óleos · Combo de cursos" (fundo transparente). */
+const LOGO = "/img/destrave-logo.png";
 const FOTO_HERO = "/img/maos-oleos-brasileiros.jpg";
 
 /** Preço do combo (parcela conforme o checkout da Hotmart). */
 const PRECO = { de: "R$ 990,00", parcela: "R$ 30,72", vista: "R$ 297,00" };
 
-/** Fim da oferta: Cyber Monday, 30/11/2026, 23h59 (horário de Brasília). */
-const FIM_DA_OFERTA = "2026-11-30T23:59:59-03:00";
+/** Fim da reabertura relâmpago de Natal: segunda, 21/12/2026, 23h59 (horário de Brasília). */
+const FIM_DA_OFERTA = "2026-12-21T23:59:59-03:00";
 
 /** Botão principal: dourado, raio 10px, Nunito Sans 700 (mesmo padrão de /cosmetico). */
 function Cta({
@@ -199,6 +197,24 @@ const PARA_QUEM_NAO_E = [
   "Procura fórmula mágica ou substituto de acompanhamento médico",
 ];
 
+/** Selo redondo: logo da campanha dentro de um círculo preto com aro dourado. */
+function Selo({ className = "", priority = false }: { className?: string; priority?: boolean }) {
+  return (
+    <div
+      className={`flex items-center justify-center rounded-full border-[3px] border-bf-gold bg-bf-black ${className}`}
+    >
+      <Image
+        src={LOGO}
+        alt="Destrave seus Óleos · Combo de cursos"
+        width={900}
+        height={586}
+        priority={priority}
+        className="w-[74%] h-auto"
+      />
+    </div>
+  );
+}
+
 /** Faixa compacta de preço + botão, repetida no fim de cada dobra. */
 function PrecoBotao({
   tema = "claro",
@@ -218,7 +234,7 @@ function PrecoBotao({
     >
       <div className="text-center md:text-left">
         <p className="text-[12px] font-bold tracking-[0.25em] text-bf-gold">
-          BLACK FRIDAY · 3 CURSOS
+          REABERTURA RELÂMPAGO · 3 CURSOS
         </p>
         <p className="mt-1 text-bf-cream">
           <span className="text-[15px] text-bf-cream/60 line-through">R$ 990</span>{" "}
@@ -243,7 +259,7 @@ function Oferta({ id, cta }: { id?: string; cta?: string }) {
       className="mx-auto max-w-[640px] scroll-mt-6 rounded-[15px] border border-bf-gold/50 bg-bf-black px-6 py-10 text-center text-bf-cream shadow-[0_10px_40px_rgba(0,0,0,0.25)] md:px-10"
     >
       <span className="inline-block rounded-[15px] bg-bf-gold px-4 py-1.5 text-[12px] font-bold tracking-[0.2em] text-bf-black">
-        BLACK FRIDAY
+        REABERTURA RELÂMPAGO DE NATAL
       </span>
       <p className="mt-5 text-[17px]">
         3 cursos completos. De{" "}
@@ -264,7 +280,7 @@ function Oferta({ id, cta }: { id?: string; cta?: string }) {
         </p>
       </div>
       <p className="mt-8 text-[13px] font-bold tracking-[0.15em] text-bf-gold">
-        A OFERTA ENCERRA NA CYBER MONDAY, 30/11, ÀS 23H59
+        AS VAGAS FECHAM NA SEGUNDA, 21/12, ÀS 23H59
       </p>
       <Contagem ate={FIM_DA_OFERTA} className="mt-4 text-bf-gold-lt" />
 
@@ -279,30 +295,20 @@ function Oferta({ id, cta }: { id?: string; cta?: string }) {
 }
 
 export default function DestraveSeusOleos() {
-  const temSelo = existsSync(join(process.cwd(), "public", SELO));
-
   return (
     <div className="font-nunito">
       {/* ---------- 1. Hero (preto) ---------- */}
       <section className="overflow-hidden bg-bf-black py-8 md:py-10">
         <div className="site-container grid items-center gap-8 md:grid-cols-[1.15fr_1fr] md:gap-10">
           <Reveal>
-            {temSelo ? (
-              <Image
-                src={SELO}
-                alt="Black Friday · Destrave seus Óleos · Combo de cursos"
-                width={640}
-                height={647}
-                priority
-                className="h-[104px] w-[104px] rounded-full md:hidden"
-              />
-            ) : (
-              <p className="text-[13px] font-bold tracking-[0.25em] text-bf-gold">
-                BLACK FRIDAY · DESTRAVE SEUS ÓLEOS
-              </p>
-            )}
+            <Selo className="h-[112px] w-[112px] md:hidden" priority />
 
-            <h1 className="mt-5 font-serif md:mt-0 text-[38px] leading-[1.06] text-bf-cream md:text-[42px] lg:text-[54px]">
+            <p className="mt-5 text-[12px] font-bold tracking-[0.25em] text-bf-gold md:mt-0">
+              REABERTURA RELÂMPAGO DE NATAL ·{" "}
+              <span className="whitespace-nowrap">SÓ ATÉ 21/12</span>
+            </p>
+
+            <h1 className="mt-3 font-serif text-[38px] leading-[1.06] text-bf-cream md:text-[42px] lg:text-[54px]">
               Aquele vidrinho parado na gaveta tem{" "}
               <em className="text-bf-gold-lt">muito mais</em> para te dar do que perfume.
             </h1>
@@ -341,16 +347,10 @@ export default function DestraveSeusOleos() {
               </div>
               {/* No computador, o selo fica como um carimbo no canto do arco
                   (no celular ele vem acima do título) */}
-              {temSelo && (
-                <Image
-                  src={SELO}
-                  alt="Black Friday · Destrave seus Óleos · Combo de cursos"
-                  width={640}
-                  height={647}
-                  priority
-                  className="absolute -top-[3%] -right-[6%] hidden w-[50%] max-w-[230px] drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] md:block"
-                />
-              )}
+              <Selo
+                className="absolute -top-[3%] -right-[6%] hidden aspect-square w-[50%] max-w-[230px] shadow-[0_10px_24px_rgba(0,0,0,0.55)] md:flex"
+                priority
+              />
             </div>
           </Reveal>
         </div>
@@ -402,7 +402,7 @@ export default function DestraveSeusOleos() {
         <div className="site-container text-center">
           <Reveal>
             <p className="text-[12px] font-bold tracking-[0.3em] text-bf-gold">
-              BLACK FRIDAY · COMBO DE CURSOS
+              REABERTURA RELÂMPAGO · COMBO DE CURSOS
             </p>
             <h2 className="mx-auto mt-5 max-w-[820px] font-serif text-[36px] leading-[1.15] text-bf-cream md:text-[52px]">
               O problema nunca foi o óleo.{" "}
@@ -436,7 +436,7 @@ export default function DestraveSeusOleos() {
               Três cursos, um caminho
             </h2>
             <p className="mt-3 text-center text-[17px] text-bf-cream/70">
-              No combo de Black Friday, os três cursos ficam juntos.
+              Nesta reabertura relâmpago, os três cursos vêm juntos.
             </p>
           </Reveal>
 
@@ -608,15 +608,7 @@ export default function DestraveSeusOleos() {
       <section className="bg-bf-black py-10 md:py-12">
         <div className="site-container text-center">
           <Reveal>
-            {temSelo && (
-              <Image
-                src={SELO}
-                alt="Black Friday · Destrave seus Óleos · Combo de cursos"
-                width={640}
-                height={647}
-                className="mx-auto h-[200px] w-[200px] rounded-full md:h-[260px] md:w-[260px]"
-              />
-            )}
+            <Selo className="mx-auto h-[200px] w-[200px] md:h-[260px] md:w-[260px]" />
             <h2 className="mt-10 font-serif text-[40px] leading-[1.1] text-bf-cream md:text-[60px]">
               Seus vidrinhos estão esperando.
             </h2>
